@@ -7,6 +7,8 @@ __pycache__/
 .mypy_cache/
 .idea/
 .vscode/
+flask.stdout.log
+flask.stderr.log
 
 # Local dataset copy
 Loan_default.csv
