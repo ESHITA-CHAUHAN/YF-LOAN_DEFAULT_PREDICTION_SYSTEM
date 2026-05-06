@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Default Prediction System</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <div class="container my-4">
+      <div class="text-center mb-4">
+        <h1>Loan Default Prediction System</h1>
+        <p class="lead">B.Tech First Year Project · Academic Year 2024-25</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="info-card">
+            <small>Algorithm</small>
+            <h3>Random Forest</h3>
+            <p class="mb-0">Trained exclusively on the curated Loan_default dataset.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card">
+            <small>Core Features</small>
+            <h3>6 Borrower Attributes</h3>
+            <p class="mb-0">Income · Loan Amount · Credit Score · Tenure · DTI · Credit Lines</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card">
+            <small>Visualization Stack</small>
+            <h3>Chart.js · Plotly</h3>
+            <p class="mb-0">Interactive insights rendered in real-time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <strong>Applicant Details</strong>
+            </div>
+            <div class="card-body">
+              <form id="loanForm">
+                <div class="row g-3">
+                  {% set steps = {'DTIRatio': '0.01', 'Income': '1', 'LoanAmount': '1', 'CreditScore': '1', 'MonthsEmployed': '1', 'NumCreditLines': '1'} %}
+                  {% for field in feature_labels %}
+                  <div class="col-md-6">
+                    {% set min_value = 0 %}
+                    {% set max_value = None %}
+                    {% if field.name == 'CreditScore' %}
+                      {% set min_value = 300 %}
+                      {% set max_value = 900 %}
+                    {% endif %}
+                    <label class="form-label">{{ field.label }}</label>
+                    <input
+                      type="number"
+                      name="{{ field.name }}"
+                      class="form-control"
+                      step="{{ steps.get(field.name, '0.01') }}"
+                      {% if min_value is not none %}min="{{ min_value }}"{% endif %}
+                      {% if max_value is not none %}max="{{ max_value }}"{% endif %}
+                      required
+                    />
+                  </div>
+                  {% endfor %}
+                </div>
+                <div class="alert alert-info mt-3 mb-0">
+                  Trained Random Forest model.
+                </div>
+                <div class="d-grid mt-4">
+                  <button class="btn btn-primary btn-lg" type="submit">Predict Default Risk</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+              <strong>Prediction Result</strong>
+            </div>
+            <div class="card-body result-body">
+              <div id="result" class="text-center">
+                <p class="text-muted mb-0">Submit the form to view predictions.</p>
+              </div>
+              <canvas id="confidenceChart" class="mt-4"></canvas>
+              <div class="risk-meter mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong>Risk Meter</strong>
+                  <span id="riskLabel" class="fw-semibold text-muted">Awaiting prediction</span>
+                </div>
+                <div class="progress" role="progressbar">
+                  <div class="progress-bar" id="riskBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+              <strong>Feature Importance</strong>
+              <span class="badge text-bg-secondary">Chart.js · Plotly</span>
+            </div>
+            <div class="card-body">
+              <div id="featureImportance" style="height: 320px"></div>
+              <small class="text-muted d-block mt-2">
+                Visualizes how the trained Random Forest ranks each feature.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-warning text-white">
+              <strong>Prediction Insights</strong>
+            </div>
+            <div class="card-body">
+              <ul id="historyList" class="list-group list-group-flush">
+                <li class="list-group-item text-muted">Predictions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+              <strong>Guidance</strong>
+            </div>
+            <div class="card-body">
+              <p class="mb-2"><strong>Tip:</strong> Use the auto-generated <code>data/test_sample_predictions.csv</code> file (created after training) to discuss real borrower cases from the test split.</p>
+              <p class="mb-0 text-muted">All visuals are powered by Chart.js and Plotly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+              <strong>Applicant Profile vs Dataset</strong>
+              <span class="badge text-bg-light text-dark">Chart.js</span>
+            </div>
+            <div class="card-body">
+              <canvas id="profileChart"></canvas>
+              <small class="text-muted d-block mt-2">
+                Radar chart compares current applicant values with dataset averages (scaled 0-1 per feature).
+              </small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+              <strong>Dataset Insight</strong>
+              <span class="badge text-bg-light text-dark">Plotly</span>
+            </div>
+            <div class="card-body">
+              <div id="datasetInsight" style="height: 320px"></div>
+              <small class="text-muted d-block mt-2">
+                Shows average default probability per credit score bucket derived from the training data.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
+

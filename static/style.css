@@ -1,0 +1,86 @@
+:root {
+  --bg-start: #667eea;
+  --bg-end: #764ba2;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: #1f1f1f;
+}
+
+h1 {
+  font-weight: 700;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(4px);
+  height: 100%;
+}
+
+.info-card small {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6c63ff;
+  font-weight: 600;
+}
+
+.info-card h3 {
+  margin: 0.25rem 0 0.75rem;
+  font-weight: 700;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+}
+
+.result-body {
+  background: radial-gradient(circle at top, rgba(102, 126, 234, 0.08), transparent);
+  border-radius: 0 0 16px 16px;
+}
+
+.card-header {
+  border-top-left-radius: 16px !important;
+  border-top-right-radius: 16px !important;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+}
+
+.btn-lg {
+  border-radius: 12px;
+}
+
+#result {
+  min-height: 120px;
+}
+
+.prediction-pill {
+  font-size: 1rem;
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+}
+
+.risk-meter .progress {
+  height: 0.9rem;
+  border-radius: 999px;
+}
+
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+

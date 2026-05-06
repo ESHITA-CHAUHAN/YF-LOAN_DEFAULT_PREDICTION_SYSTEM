@@ -1,0 +1,119 @@
+{
+  "metrics": {
+    "accuracy": 0.6789308791854317,
+    "precision": 0.17407822620827104,
+    "recall": 0.4712527398415107,
+    "f1": 0.2542411424932915
+  },
+  "feature_importance": [
+    {
+      "feature": "Income",
+      "importance": 0.23295477919719043
+    },
+    {
+      "feature": "LoanAmount",
+      "importance": 0.2182218405157151
+    },
+    {
+      "feature": "CreditScore",
+      "importance": 0.18787672764234095
+    },
+    {
+      "feature": "MonthsEmployed",
+      "importance": 0.16624768701495685
+    },
+    {
+      "feature": "DTIRatio",
+      "importance": 0.1559016484898032
+    },
+    {
+      "feature": "NumCreditLines",
+      "importance": 0.03879731713999343
+    }
+  ],
+  "numeric_features": [
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "DTIRatio",
+    "NumCreditLines"
+  ],
+  "categorical_features": [],
+  "roc_auc": 0.6256677602332523,
+  "decision_threshold": 0.18,
+  "threshold_f1": 0.2542411424932915,
+  "feature_stats": {
+    "Income": {
+      "mean": 82499.30459727351,
+      "min": 15000.0,
+      "max": 149999.0
+    },
+    "LoanAmount": {
+      "mean": 127578.86551242035,
+      "min": 5000.0,
+      "max": 249999.0
+    },
+    "CreditScore": {
+      "mean": 574.2643461642392,
+      "min": 300.0,
+      "max": 849.0
+    },
+    "MonthsEmployed": {
+      "mean": 59.541976212761455,
+      "min": 0.0,
+      "max": 119.0
+    },
+    "DTIRatio": {
+      "mean": 0.5002120643673119,
+      "min": 0.1,
+      "max": 0.9
+    },
+    "NumCreditLines": {
+      "mean": 2.501035845339871,
+      "min": 1.0,
+      "max": 4.0
+    }
+  },
+  "dataset_insights": {
+    "income_hist": {
+      "bins": [
+        15000.0,
+        31874.875,
+        48749.75,
+        65624.625,
+        82499.5,
+        99374.375,
+        116249.25,
+        133124.125,
+        149999.0
+      ],
+      "counts": [
+        31978,
+        31708,
+        31995,
+        32068,
+        31889,
+        31923,
+        31892,
+        31894
+      ]
+    },
+    "credit_default_rate": {
+      "bins": [
+        "300-500",
+        "500-600",
+        "600-700",
+        "700-800",
+        "800-900"
+      ],
+      "rates": [
+        0.1277343624031216,
+        0.11826753347397426,
+        0.11177154671146143,
+        0.10406422697010574,
+        0.09813362877109255
+      ]
+    }
+  }
+}

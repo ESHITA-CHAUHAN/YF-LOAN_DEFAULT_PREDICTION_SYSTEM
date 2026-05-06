@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pkl
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+
+# Local dataset copy
+Loan_default.csv
